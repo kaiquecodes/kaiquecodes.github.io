@@ -11,11 +11,11 @@ const branches = [
 
 export function NeedsMap() {
   return (
-    <nav aria-labelledby="necessidades" className="rounded-3xl bg-field p-5 sm:p-8">
+    <nav aria-labelledby="necessidades" className="rounded-3xl bg-field p-4 min-[22.5rem]:p-5 sm:p-8">
       <h2 id="necessidades" className="text-xl font-semibold sm:text-2xl">
         Do que você precisa?
       </h2>
-      <div className="relative mt-2 aspect-[520/400] w-full">
+      <div className="relative mt-4 aspect-[520/400] w-full">
         <svg viewBox="0 0 520 400" aria-hidden="true" className="absolute inset-0 size-full">
           <g fill="none" stroke="var(--trace)" strokeWidth="3" strokeLinejoin="round">
             {branches.map(({ d }) => (
@@ -39,10 +39,11 @@ export function NeedsMap() {
             >
               <a
                 href={`#${service.id}`}
-                className="flex min-h-11 items-center text-[0.9375rem] font-semibold leading-snug text-primary underline decoration-control underline-offset-4 hover:decoration-2 hover:decoration-primary sm:text-lg"
+                className="flex min-h-11 items-center text-balance text-sm font-semibold leading-snug text-primary underline decoration-control underline-offset-4 hover:decoration-2 hover:decoration-primary min-[24rem]:text-[0.9375rem] sm:max-w-36 sm:text-lg"
               >
                 {service.need}
               </a>
+              <p className="hidden text-balance text-sm leading-snug text-muted sm:block">{service.needDetail}</p>
             </li>
           ))}
         </ul>
