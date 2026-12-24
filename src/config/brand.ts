@@ -3,9 +3,8 @@ export const brandConfig = {
 
   // Contatos
   contact: {
-    // TODO: trocar pelo e-mail real. Este é o endereço de demonstração do site
-    // anterior, e o formulário de contato depende dele.
-    email: "demo@kaiquesystems.com",
+    // Recebe as mensagens do formulário de contato.
+    email: "contato@kaiquesystems.com.br",
     location: "Recife, Pernambuco",
     address: [
       "Rua Capitão Zuzinha, 231",
