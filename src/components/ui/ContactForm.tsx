@@ -22,7 +22,7 @@ export function ContactForm({ subject = "" }: { subject?: string }) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const service = services.find(({ id }) => id === data.get("assunto"));
-    const title = `Contato pelo site: ${service?.title ?? "quero orientação"}`;
+    const title = `Contato pelo site: ${service?.title ?? "outro assunto"}`;
     const body = `${data.get("mensagem")}\n\n${data.get("nome")}`;
     window.location.href = `mailto:${brandConfig.contact.email}?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
   };
@@ -46,7 +46,7 @@ export function ContactForm({ subject = "" }: { subject?: string }) {
           defaultValue={initialSubject}
           className={fieldStyles}
         >
-          <option value="">Ainda não sei, quero orientação</option>
+          <option value="">Ainda não sei ou é outro assunto</option>
           {services.map((service) => (
             <option key={service.id} value={service.id}>
               {service.need}
@@ -56,26 +56,16 @@ export function ContactForm({ subject = "" }: { subject?: string }) {
       </div>
       <div>
         <label htmlFor="mensagem" className="font-medium">
-          O que você quer resolver?
+          Sua mensagem
         </label>
-        <p id="mensagem-exemplo" className="text-on-deep-muted">
-          Por exemplo: controlamos os pedidos em planilha e perdemos informação.
-        </p>
-        <textarea
-          id="mensagem"
-          name="mensagem"
-          rows={5}
-          required
-          aria-describedby="mensagem-exemplo"
-          className={fieldStyles}
-        />
+        <textarea id="mensagem" name="mensagem" rows={5} required className={fieldStyles} />
       </div>
       <div>
         <Button type="submit" variant="onDeep" className="w-full sm:w-auto">
-          Continuar no meu e-mail
+          Abrir no meu e-mail
         </Button>
         <p className="mt-3 text-on-deep-muted">
-          Seu programa de e-mail abre com a mensagem pronta. É só conferir e enviar.
+          Seu programa de e-mail abre com a mensagem pronta. Depois, é só enviar.
         </p>
       </div>
     </form>

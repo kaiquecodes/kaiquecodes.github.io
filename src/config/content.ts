@@ -5,13 +5,8 @@ export interface Service {
   /** Como o cliente descreveria o que precisa. */
   need: string;
   title: string;
-  /** O ganho para o cliente, em uma frase. */
-  benefit: string;
   description: string;
-  /** Para quem o serviço faz sentido. */
-  audience: string;
   includes: string[];
-  callToAction: string;
   icon: LucideIcon;
 }
 
@@ -20,50 +15,32 @@ export const services: Service[] = [
     id: "sob-encomenda",
     need: "Um sistema sob medida",
     title: "Desenvolvimento sob encomenda",
-    benefit: "Um sistema que se adapta à sua empresa, e não o contrário.",
     description:
-      "Programas genéricos obrigam a equipe a criar atalhos, planilhas paralelas e retrabalho. Nós partimos da sua rotina real e construímos o que ela precisa, com espaço para crescer junto com o negócio.",
-    audience: "Para quem depende de planilhas ou de programas que não conversam entre si.",
-    includes: [
-      "Plataformas web que reúnem a operação em um só lugar",
-      "Aplicativos de celular para a sua equipe ou seus clientes",
-      "Telas desenhadas para quem vai usar todos os dias",
-      "Implantação na nuvem",
-    ],
-    callToAction: "Quero um sistema sob medida",
+      "Criamos o sistema a partir do jeito que a sua empresa trabalha, em vez de adaptar a empresa a um programa pronto.",
+    includes: ["Plataformas personalizadas", "Aplicações web", "Aplicativos para celular"],
     icon: Code2,
   },
   {
     id: "consultoria",
     need: "Melhorar o que já uso",
     title: "Consultoria em TI e arquitetura",
-    benefit: "Descubra o que trava os seus sistemas e o que corrigir primeiro.",
     description:
-      "Sistema lento, instável ou que ninguém mais quer mexer custa caro todos os dias. Analisamos a sua tecnologia, explicamos os problemas em linguagem clara e ajudamos a resolver na ordem que mais importa para o negócio.",
-    audience: "Para quem não sabe se é hora de corrigir, modernizar ou trocar.",
+      "Analisamos o que você já usa e ajudamos a corrigir, modernizar ou deixar mais rápido.",
     includes: [
-      "Revisão da infraestrutura, com riscos e gargalos",
+      "Revisão de infraestrutura",
+      "Liderança técnica",
       "Modernização de sistemas antigos",
       "Melhoria de desempenho",
-      "Liderança técnica para orientar a sua equipe",
     ],
-    callToAction: "Quero melhorar meus sistemas",
     icon: Wrench,
   },
   {
     id: "web-design",
-    need: "Um site que vende",
+    need: "Um site fácil de usar",
     title: "Web design e experiência",
-    benefit: "Um site que explica, convence e facilita o contato.",
     description:
-      "Quem chega ao seu site precisa entender rápido o que você oferece e o que fazer em seguida. Organizamos o conteúdo, desenhamos as telas e cuidamos da velocidade para que mais visitas virem conversas com clientes.",
-    audience: "Para quem tem um site parado ou recebe visitas que não viram contato.",
-    includes: [
-      "Desenho das telas (UI/UX)",
-      "Páginas rápidas no computador e no celular",
-      "Conteúdo organizado para levar ao contato",
-    ],
-    callToAction: "Quero um site que vende",
+      "Desenhamos sites e telas em que as pessoas encontram o que procuram e conseguem concluir o que vieram fazer.",
+    includes: ["Desenho de telas (UI/UX)", "Páginas rápidas", "Foco em conversão"],
     icon: PanelsTopLeft,
   },
 ];
@@ -104,36 +81,34 @@ export const products: Product[] = [
 
 export const steps = [
   {
-    title: "Conversa e diagnóstico",
-    description: "Ouvimos como a empresa funciona hoje e definimos com você o que resolver primeiro.",
+    title: "Concepção",
+    description: "Entendemos o problema e definimos com você o que será feito.",
   },
   {
     title: "Desenho das telas",
-    description: "Você vê como o sistema vai funcionar e pede ajustes antes de a programação começar.",
+    description: "Você vê como o sistema vai funcionar antes de ele ser programado.",
   },
   {
-    title: "Entregas em partes",
-    description: "Desenvolvemos aos poucos, para você testar cedo e mudar o rumo sem desperdício.",
+    title: "Desenvolvimento",
+    description: "Entregamos em partes, para você acompanhar e ajustar no caminho.",
   },
   {
-    title: "Sistema no ar",
-    description: "Colocamos tudo na nuvem, pronto para a sua equipe começar a usar.",
+    title: "Implantação",
+    description: "Colocamos o sistema no ar, na nuvem, pronto para a sua equipe usar.",
   },
 ];
 
 export const principles = [
   {
-    title: "Transparência do começo ao fim",
-    description: "Você sabe o que está sendo feito, o que vem depois e por quê.",
+    title: "Entregas contínuas",
+    description: "Trabalhamos com métodos ágeis e mostramos o andamento com transparência.",
   },
   {
-    title: "O negócio vem antes da tecnologia",
-    description:
-      "Recomendamos o que resolve o problema da sua empresa, mesmo quando a resposta é a mais simples.",
+    title: "Foco no negócio",
+    description: "Cada decisão técnica parte do problema que a sua empresa quer resolver.",
   },
   {
     title: "Preparado para crescer",
-    description:
-      "Planejamos o sistema para receber mais usuários e novas funções conforme a empresa avança.",
+    description: "A arquitetura do sistema acompanha o aumento da demanda.",
   },
 ];

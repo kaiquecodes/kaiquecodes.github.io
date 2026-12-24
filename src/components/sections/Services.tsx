@@ -6,11 +6,9 @@ export function Services() {
   return (
     <section id="servicos" className="border-t border-line bg-surface py-16 lg:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-          Como podemos ajudar a sua empresa
-        </h2>
+        <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Serviços</h2>
         <p className="mt-3 max-w-2xl text-lg text-muted">
-          Você explica o problema. A parte técnica fica com a gente.
+          O que fazemos e o que está incluído em cada serviço.
         </p>
 
         <div className="mt-10">
@@ -24,29 +22,24 @@ export function Services() {
                 <service.icon aria-hidden="true" className="mt-0.5 size-7 shrink-0 text-primary" />
                 <div>
                   <h3 className="text-xl font-semibold">{service.title}</h3>
-                  <p className="mt-2 max-w-xl text-lg font-medium leading-snug">{service.benefit}</p>
-                  <p className="mt-3 max-w-xl text-muted">{service.description}</p>
-                  <p className="mt-3 max-w-xl text-muted">{service.audience}</p>
+                  <p className="mt-2 max-w-xl text-muted">{service.description}</p>
                   <Link
                     href={`/?assunto=${service.id}#contato`}
                     className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline decoration-control underline-offset-4 hover:decoration-primary"
                   >
-                    {service.callToAction}
+                    Falar sobre {service.title.charAt(0).toLowerCase() + service.title.slice(1)}
                     <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
                   </Link>
                 </div>
               </div>
-              <div className="pl-12 lg:pl-0">
-                <h4 className="font-semibold">O que você recebe</h4>
-                <ul className="mt-3 space-y-2">
-                  {service.includes.map((item) => (
-                    <li key={item} className="flex gap-3">
-                      <Check aria-hidden="true" className="mt-1 size-4 shrink-0 text-primary" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <ul className="space-y-2 pl-12 lg:pl-0">
+                {service.includes.map((item) => (
+                  <li key={item} className="flex gap-3">
+                    <Check aria-hidden="true" className="mt-1 size-4 shrink-0 text-primary" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </article>
           ))}
         </div>
