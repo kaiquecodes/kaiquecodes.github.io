@@ -4,7 +4,7 @@ import { LogoName } from "@/components/ui/LogoName";
 /**
  * Logo com o nome da empresa. Para usar só o símbolo, use LogoMark.
  * - horizontal: símbolo ao lado do nome, para espaços baixos como o cabeçalho
- * - stacked: símbolo acima do nome, como na arte original
+ * - stacked: símbolo acima do nome, para espaços altos como o rodapé
  */
 export function Logo({ layout = "horizontal" }: { layout?: "horizontal" | "stacked" }) {
   if (layout === "stacked") {
@@ -19,8 +19,7 @@ export function Logo({ layout = "horizontal" }: { layout?: "horizontal" | "stack
   return (
     <span className="flex items-center gap-3">
       <LogoMark className="h-11 w-auto shrink-0" />
-      {/* Desce 2px para centralizar pelas maiúsculas, e não pela perna do "q" */}
-      <LogoName className="h-[1.375rem] w-auto translate-y-0.5" />
+      <LogoName className="h-[1.125rem] w-auto min-[22.5rem]:h-[1.375rem]" />
     </span>
   );
 }
