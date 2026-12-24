@@ -1,16 +1,16 @@
 export const brandConfig = {
   name: "Kaique Systems",
-  legalName: "Kaique Gomes Machado Tecnologia da Informação LTDA",
 
   // Contatos
   contact: {
     // TODO: trocar pelo e-mail real. Este é o endereço de demonstração do site
     // anterior, e o formulário de contato depende dele.
     email: "demo@kaiquesystems.com",
+    location: "Recife, Pernambuco",
     address: [
-      "Rua Pais Leme, 215, conj. 1713",
-      "Pinheiros, São Paulo - SP",
-      "CEP 05424-150",
+      "Rua Capitão Zuzinha, 231",
+      "Boa Viagem, Recife - PE",
+      "CEP 51030-420",
     ],
   },
 
