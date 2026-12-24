@@ -14,11 +14,7 @@ export function About() {
             Trabalhamos como parceiros de tecnologia: cuidamos do desenho das telas, da engenharia do
             sistema e da implantação na nuvem.
           </p>
-          <dl className="mt-8 space-y-4 border-t border-line pt-6">
-            <div>
-              <dt className="text-sm text-muted">Razão social</dt>
-              <dd className="font-medium">{brandConfig.legalName}</dd>
-            </div>
+          <dl className="mt-8 border-t border-line pt-6">
             <div>
               <dt className="text-sm text-muted">Endereço</dt>
               <dd className="font-medium">

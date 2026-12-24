@@ -1,6 +1,5 @@
 export const brandConfig = {
   name: "Kaique Systems",
-  legalName: "Kaique Gomes Machado Tecnologia da Informação LTDA",
 
   // Contatos
   contact: {
