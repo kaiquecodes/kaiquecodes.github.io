@@ -3,7 +3,7 @@ import { principles } from "@/config/content";
 
 export function About() {
   return (
-    <section id="sobre" className="border-t border-line bg-surface py-16 lg:py-24">
+    <section id="sobre" className="py-16 lg:py-24">
       <div className="mx-auto grid max-w-6xl gap-x-16 gap-y-10 px-5 sm:px-8 lg:grid-cols-2">
         <div>
           <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">

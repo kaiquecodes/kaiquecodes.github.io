@@ -9,13 +9,12 @@ export function Hero() {
           Software sob medida e consultoria em TI para a sua empresa
         </h1>
         <p className="mt-5 max-w-xl text-lg text-muted">
-          Criamos sistemas, aplicativos e sites, e melhoramos os que você já usa. Também temos
-          produtos próprios, prontos para clínicas, salões e lojas.
+          Criamos sistemas, aplicativos e sites, e melhoramos os que você já usa.
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <ButtonLink href="#contato">Falar sobre meu projeto</ButtonLink>
-          <ButtonLink href="#produtos" variant="secondary">
-            Ver produtos prontos
+          <ButtonLink href="#servicos" variant="secondary">
+            Ver serviços
           </ButtonLink>
         </div>
       </div>
