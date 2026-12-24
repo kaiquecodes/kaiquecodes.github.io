@@ -4,9 +4,11 @@ export function Process() {
   return (
     <section id="como-trabalhamos" className="bg-field py-16 lg:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Como trabalhamos</h2>
+        <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+          Você acompanha cada etapa do projeto
+        </h2>
         <p className="mt-3 max-w-2xl text-lg text-muted">
-          Cuidamos do projeto inteiro, da primeira conversa ao sistema no ar.
+          Da primeira conversa ao sistema no ar, você vê o andamento, opina e ajusta.
         </p>
 
         <ol className="mt-12 grid lg:grid-cols-4">

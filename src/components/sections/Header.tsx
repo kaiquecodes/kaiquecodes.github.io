@@ -40,7 +40,7 @@ export function Header() {
             </a>
           ))}
           <ButtonLink href="#contato" className="min-h-11 px-5 py-2">
-            Fale conosco
+            Falar sobre meu projeto
           </ButtonLink>
         </nav>
 
@@ -74,7 +74,7 @@ export function Header() {
           </a>
         ))}
         <ButtonLink href="#contato" className="mt-5 w-full" onClick={() => setMenuOpen(false)}>
-          Fale conosco
+          Falar sobre meu projeto
         </ButtonLink>
       </nav>
     </header>

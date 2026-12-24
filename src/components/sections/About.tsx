@@ -7,12 +7,12 @@ export function About() {
       <div className="mx-auto grid max-w-6xl gap-x-16 gap-y-10 px-5 sm:px-8 lg:grid-cols-2">
         <div>
           <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            Sobre a {brandConfig.name}
+            Um parceiro de tecnologia, da ideia à entrega
           </h2>
           <p className="mt-5 text-lg text-muted">
-            Somos uma fábrica de software e consultoria em TI de São Paulo. Trabalhamos como
-            parceiros de tecnologia: cuidamos do desenho das telas, da engenharia do sistema e da
-            implantação na nuvem.
+            A {brandConfig.name} é uma fábrica de software e consultoria em TI de São Paulo. Cuidamos
+            do desenho das telas, do desenvolvimento e da implantação na nuvem, para você não ter de
+            coordenar vários fornecedores.
           </p>
           <dl className="mt-8 space-y-4 border-t border-line pt-6">
             <div>

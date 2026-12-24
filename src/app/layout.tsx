@@ -18,7 +18,7 @@ const headingFont = Lexend({
 export const metadata: Metadata = {
   title: `${brandConfig.name} | Software sob medida e consultoria em TI`,
   description:
-    "Desenvolvemos sistemas sob encomenda, produtos prontos para uso e sites, e damos consultoria em TI para empresas.",
+    "Sistemas, aplicativos e sites feitos para o jeito que a sua empresa trabalha, e consultoria em TI para modernizar o que você já usa. Conte o seu projeto.",
 };
 
 export const viewport: Viewport = {

@@ -5,8 +5,13 @@ export interface Service {
   /** Como o cliente descreveria o que precisa. */
   need: string;
   title: string;
+  /** O ganho para o cliente, em uma frase. */
+  benefit: string;
   description: string;
+  /** Para quem o serviço faz sentido. */
+  audience: string;
   includes: string[];
+  callToAction: string;
   icon: LucideIcon;
 }
 
@@ -15,41 +20,66 @@ export const services: Service[] = [
     id: "sob-encomenda",
     need: "Um sistema sob medida",
     title: "Desenvolvimento sob encomenda",
+    benefit: "Um sistema que se adapta à sua empresa, e não o contrário.",
     description:
-      "Criamos o sistema a partir do jeito que a sua empresa trabalha, em vez de adaptar a empresa a um programa pronto.",
-    includes: ["Plataformas personalizadas", "Aplicações web", "Aplicativos para celular"],
+      "Programas genéricos obrigam a equipe a criar atalhos, planilhas paralelas e retrabalho. Nós partimos da sua rotina real e construímos o que ela precisa, com espaço para crescer junto com o negócio.",
+    audience: "Para quem depende de planilhas ou de programas que não conversam entre si.",
+    includes: [
+      "Plataformas web que reúnem a operação em um só lugar",
+      "Aplicativos de celular para a sua equipe ou seus clientes",
+      "Telas desenhadas para quem vai usar todos os dias",
+      "Implantação na nuvem",
+    ],
+    callToAction: "Quero um sistema sob medida",
     icon: Code2,
   },
   {
     id: "produtos-prontos",
-    need: "Um produto pronto",
+    need: "Um sistema já pronto",
     title: "Produtos próprios (SaaS)",
+    benefit: "Comece mais rápido, sem esperar um projeto do zero.",
     description:
-      "Sistemas nossos, feitos para setores específicos. Você assina e usa, sem esperar um desenvolvimento do zero.",
-    includes: ["Prontos para uso", "Feitos para cada setor", "Acompanham o seu crescimento"],
+      "Desenvolvemos sistemas próprios para setores específicos, oferecidos por assinatura. Conte qual é o seu ramo: se um deles atender, você começa por ele. Se não, mostramos o caminho sob medida.",
+    audience: "Para quem tem uma necessidade comum no setor e quer resolver logo.",
+    includes: [
+      "Funções pensadas para a rotina do setor",
+      "Assinatura no lugar de um projeto completo",
+      "Estrutura que acompanha o seu crescimento",
+    ],
+    callToAction: "Perguntar sobre o meu setor",
     icon: Layers,
   },
   {
     id: "consultoria",
     need: "Melhorar o que já uso",
     title: "Consultoria em TI e arquitetura",
+    benefit: "Descubra o que trava os seus sistemas e o que corrigir primeiro.",
     description:
-      "Analisamos o que você já usa e ajudamos a corrigir, modernizar ou deixar mais rápido.",
+      "Sistema lento, instável ou que ninguém mais quer mexer custa caro todos os dias. Analisamos a sua tecnologia, explicamos os problemas em linguagem clara e ajudamos a resolver na ordem que mais importa para o negócio.",
+    audience: "Para quem não sabe se é hora de corrigir, modernizar ou trocar.",
     includes: [
-      "Revisão de infraestrutura",
-      "Liderança técnica",
+      "Revisão da infraestrutura, com riscos e gargalos",
       "Modernização de sistemas antigos",
       "Melhoria de desempenho",
+      "Liderança técnica para orientar a sua equipe",
     ],
+    callToAction: "Quero melhorar meus sistemas",
     icon: Wrench,
   },
   {
     id: "web-design",
-    need: "Um site fácil de usar",
+    need: "Um site que vende",
     title: "Web design e experiência",
+    benefit: "Um site que explica, convence e facilita o contato.",
     description:
-      "Desenhamos sites e telas em que as pessoas encontram o que procuram e conseguem concluir o que vieram fazer.",
-    includes: ["Desenho de telas (UI/UX)", "Páginas rápidas", "Foco em conversão"],
+      "Quem chega ao seu site precisa entender rápido o que você oferece e o que fazer em seguida. Organizamos o conteúdo, desenhamos as telas e cuidamos da velocidade para que mais visitas virem conversas com clientes.",
+    audience: "Para quem tem um site parado ou recebe visitas que não viram contato.",
+    includes: [
+      "Desenho das telas (UI/UX)",
+      "Páginas rápidas no computador e no celular",
+      "Conteúdo organizado para levar ao contato",
+    ],
+    callToAction: "Quero um site que vende",
     icon: PanelsTopLeft,
   },
 ];
@@ -90,34 +120,36 @@ export const products: Product[] = [
 
 export const steps = [
   {
-    title: "Concepção",
-    description: "Entendemos o problema e definimos com você o que será feito.",
+    title: "Conversa e diagnóstico",
+    description: "Ouvimos como a empresa funciona hoje e definimos com você o que resolver primeiro.",
   },
   {
     title: "Desenho das telas",
-    description: "Você vê como o sistema vai funcionar antes de ele ser programado.",
+    description: "Você vê como o sistema vai funcionar e pede ajustes antes de a programação começar.",
   },
   {
-    title: "Desenvolvimento",
-    description: "Entregamos em partes, para você acompanhar e ajustar no caminho.",
+    title: "Entregas em partes",
+    description: "Desenvolvemos aos poucos, para você testar cedo e mudar o rumo sem desperdício.",
   },
   {
-    title: "Implantação",
-    description: "Colocamos o sistema no ar, na nuvem, pronto para a sua equipe usar.",
+    title: "Sistema no ar",
+    description: "Colocamos tudo na nuvem, pronto para a sua equipe começar a usar.",
   },
 ];
 
 export const principles = [
   {
-    title: "Entregas contínuas",
-    description: "Trabalhamos com métodos ágeis e mostramos o andamento com transparência.",
+    title: "Transparência do começo ao fim",
+    description: "Você sabe o que está sendo feito, o que vem depois e por quê.",
   },
   {
-    title: "Foco no negócio",
-    description: "Cada decisão técnica parte do problema que a sua empresa quer resolver.",
+    title: "O negócio vem antes da tecnologia",
+    description:
+      "Recomendamos o que resolve o problema da sua empresa, mesmo quando a resposta é a mais simples.",
   },
   {
     title: "Preparado para crescer",
-    description: "A arquitetura do sistema acompanha o aumento da demanda.",
+    description:
+      "Planejamos o sistema para receber mais usuários e novas funções conforme a empresa avança.",
   },
 ];

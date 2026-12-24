@@ -14,7 +14,7 @@ export function NeedsMap() {
   return (
     <nav aria-labelledby="necessidades" className="rounded-3xl bg-field p-5 sm:p-8">
       <h2 id="necessidades" className="text-xl font-semibold sm:text-2xl">
-        Do que você precisa?
+        Por onde você quer começar?
       </h2>
       <div className="relative mt-2 aspect-[520/400] w-full">
         <svg viewBox="0 0 520 400" aria-hidden="true" className="absolute inset-0 size-full">
