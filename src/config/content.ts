@@ -31,7 +31,7 @@ export const services: Service[] = [
   },
   {
     id: "consultoria",
-    need: "Melhorar meus sistemas",
+    need: "Melhorar o que já uso",
     title: "Consultoria em TI e arquitetura",
     description:
       "Analisamos o que você já usa e ajudamos a corrigir, modernizar ou deixar mais rápido.",
