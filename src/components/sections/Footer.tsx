@@ -1,9 +1,13 @@
 import { brandConfig } from "@/config/brand";
+import { Logo } from "@/components/ui/Logo";
 
 export function Footer() {
   return (
     <footer className="on-deep border-t border-deep-line bg-deep text-on-deep">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-8 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
+      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-10 sm:px-8 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <Logo layout="stacked" />
+        </div>
         <nav aria-label="Rodapé" className="flex flex-wrap gap-x-7">
           {brandConfig.navLinks.map((link) => (
             <a

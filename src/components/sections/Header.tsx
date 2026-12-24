@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { brandConfig } from "@/config/brand";
-import { Brand } from "@/components/ui/Brand";
+import { Logo } from "@/components/ui/Logo";
 import { ButtonLink } from "@/components/ui/Button";
 
 export function Header() {
@@ -26,7 +26,7 @@ export function Header() {
     <header className="sticky top-0 z-50 border-b border-line bg-background">
       <div className="mx-auto flex min-h-[4.5rem] max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
         <a href="#conteudo" aria-label={`${brandConfig.name}, início`}>
-          <Brand />
+          <Logo />
         </a>
 
         <nav aria-label="Principal" className="hidden items-center gap-7 lg:flex">
