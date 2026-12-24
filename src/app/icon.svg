@@ -1,7 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#20214a"/>
-  <g fill="none" stroke="#a79ffb" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M18 14v36M46 15 30 29v8l16 13"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="488 388.5 1060 1060">
+  <!-- Só as trilhas principais da logo, mais grossas: as finas somem em 16px -->
+  <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="618" x2="1418" y1="0" y2="0">
+    <stop stop-color="#a04ff0"/><stop offset=".27" stop-color="#6b79f5"/><stop offset=".53" stop-color="#3d9cf4"/><stop offset="1" stop-color="#27d4f0"/>
+  </linearGradient>
+  <rect x="488" y="388.5" width="1060" height="1060" rx="220" fill="#1b1c2e"/>
+  <g fill="none" stroke="url(#g)" stroke-width="56" stroke-linejoin="round">
+    <path d="M650.5 531.5v386M650.5 1305.5v-252.7L764 933M831.5 531.5V860l311.7-328.5h243.3L1038.1 898.7l348.4 406.8h-232.2l-238.9-280.4-83.9 88.6v191.8"/>
   </g>
-  <g fill="#6db4ff"><circle cx="18" cy="14" r="5"/><circle cx="18" cy="50" r="5"/><circle cx="46" cy="15" r="5"/><circle cx="46" cy="50" r="5"/></g>
+  <g fill="url(#g)">
+    <circle cx="650.5" cy="531.5" r="50"/><circle cx="650.5" cy="917.5" r="50"/><circle cx="650.5" cy="1305.5" r="50"/><circle cx="831.5" cy="531.5" r="50"/><circle cx="831.5" cy="1305.5" r="50"/><circle cx="1386.5" cy="531.5" r="50"/><circle cx="1386.5" cy="1305.5" r="50"/>
+  </g>
 </svg>

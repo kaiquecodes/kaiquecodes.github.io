@@ -27,8 +27,7 @@
   --on-deep-muted: #c3c2dc;
   --deep-line: #4b4c80;
 
-  --circuit-start: #6a3cf7; /* Gradiente do símbolo, igual ao da logo */
-  --circuit-end: #328ff8;
+  --trace: #3d86ea; /* Trilhas que ligam o símbolo aos serviços */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -51,8 +50,7 @@
     --deep: #25264a;
     --deep-line: #565790;
 
-    --circuit-start: #8f6bfa;
-    --circuit-end: #57a5fa;
+    --trace: #57a5fa;
   }
 }
 

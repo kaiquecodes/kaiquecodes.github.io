@@ -1,13 +1,13 @@
 import { services } from "@/config/content";
 import { LogoMark } from "@/components/ui/LogoMark";
 
-// Trilhas que saem dos quatro braços do "K" e chegam a cada serviço.
+// Trilhas que saem dos dois nós da direita do "K" e chegam a cada serviço.
 // Coordenadas no viewBox 520 x 400; cada trilha termina na altura do seu link.
 const branches = [
-  { d: "M212 86l36-36h58", y: 50 },
-  { d: "M268 120l30 30h8", y: 150 },
-  { d: "M268 277l27-27h11", y: 250 },
-  { d: "M212 311l39 39h55", y: 350 },
+  { d: "M270.4 60.6 281 50h24", y: 50 },
+  { d: "M270.4 76.4 285 91v40l19 19h1", y: 150 },
+  { d: "M270.4 323.6 285 309v-40l19-19h1", y: 250 },
+  { d: "M270.4 339.4 281 350h24", y: 350 },
 ];
 
 export function NeedsMap() {
@@ -18,18 +18,18 @@ export function NeedsMap() {
       </h2>
       <div className="relative mt-2 aspect-[520/400] w-full">
         <svg viewBox="0 0 520 400" aria-hidden="true" className="absolute inset-0 size-full">
-          <g fill="none" stroke="var(--circuit-end)" strokeWidth="3" strokeLinejoin="round">
+          <g fill="none" stroke="var(--trace)" strokeWidth="3" strokeLinejoin="round">
             {branches.map(({ d }) => (
               <path key={d} d={d} />
             ))}
           </g>
-          <g fill="var(--surface)" stroke="var(--circuit-end)" strokeWidth="3">
+          <g fill="var(--surface)" stroke="var(--trace)" strokeWidth="3">
             {branches.map(({ y }) => (
               <circle key={y} cx="310" cy={y} r="5" />
             ))}
           </g>
-          {/* Escala 2,3 do símbolo, deslocado 42 para baixo */}
-          <LogoMark x={18.4} y={55.8} width={266.8} height={280.6} />
+          {/* Escala 0,34 do símbolo, centralizado na altura */}
+          <LogoMark x={1.2} y={57.4} width={272} height={285.3} />
         </svg>
         <ul>
           {services.map((service, index) => (

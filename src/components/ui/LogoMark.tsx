@@ -1,61 +1,80 @@
 import { useId } from "react";
 
-const traces = [
-  "M14.9 13v46",
-  "M14.8 72v45",
-  "M28.4 31v27.5",
-  "M25.8 67v37",
-  "M39.1 13v109",
-  "M49.5 83.5V58L62 47",
-  "M68 41.3 92.3 19",
-  "M98 32 59.6 65v20.5l7 6L92 117",
-  "M85.5 58.5l31-24.7",
-  "M68.7 76l30.8 28",
-  "M74 66.8l15.3 12.5",
-  "M96.5 84.8l20 17.5",
+// Coordenadas em pixels da imagem original da logo (2000 x 2000).
+const thickTraces = [
+  "M650.5 547v355",
+  "M831.5 547V860L1143.2 531H1371",
+  "M1370 548 1038.1 898.7 1370 1287",
+  "M831.5 1290V1113.7L915.4 1025.1 1154.3 1304.5H1371",
 ];
 
-const nodes: [x: number, y: number, r: number][] = [
-  [14.9, 13, 4.5],
-  [14.7, 117, 5],
-  [28.3, 31, 4],
-  [25.8, 104, 3.7],
-  [39.1, 13, 5],
-  [39.1, 122, 4.7],
-  [92.3, 19, 4.8],
-  [98, 32, 3.9],
-  [116.4, 33.8, 5],
-  [92, 117, 4.7],
-  [99.5, 104, 4],
-  [116.5, 102.3, 4.7],
+const thinTraces = [
+  "M771 619V930",
+  "M713.5 712V985",
+  "M1100 665 713.5 1073.3V1212",
+  "M771.5 1285V1092.5L916.8 938.9 1176 1239.5h58",
+  "M1219 621 958 896.8 1169 1144.5",
 ];
 
-/** Símbolo "K" da logo em vetor. Sem fundo, serve para os dois temas. */
+const thickNodes = [
+  [650.5, 531.5],
+  [650.5, 917.5],
+  [650.5, 1305.5],
+  [831.5, 531.5],
+  [831.5, 1305.5],
+  [1386.5, 531.5],
+  [1386.5, 1305.5],
+];
+
+const thinNodes = [
+  [713, 698.5],
+  [771, 605.5],
+  [1114.5, 650],
+  [1233.5, 605.5],
+  [713, 1226],
+  [1182.5, 1160.5],
+  [1247.5, 1239.5],
+];
+
+/** Símbolo "K" da logo, sem o nome da empresa. Fundo transparente. */
 export function LogoMark(props: React.SVGProps<SVGSVGElement>) {
   const gradient = useId();
+  const paint = `url(#${gradient})`;
 
   return (
-    <svg viewBox="8 6 116 122" aria-hidden="true" {...props}>
-      <linearGradient id={gradient} gradientUnits="userSpaceOnUse" x1="10" y1="20" x2="110" y2="115">
-        <stop stopColor="var(--circuit-start)" />
-        <stop offset="1" stopColor="var(--circuit-end)" />
+    <svg viewBox="618 499 800 839" aria-hidden="true" {...props}>
+      <linearGradient id={gradient} gradientUnits="userSpaceOnUse" x1="618" x2="1418" y1="0" y2="0">
+        <stop stopColor="#9131e8" />
+        <stop offset=".27" stopColor="#5b6aef" />
+        <stop offset=".53" stopColor="#3d9cf4" />
+        <stop offset="1" stopColor="#27d4f0" />
       </linearGradient>
-      <g
-        fill="none"
-        stroke={`url(#${gradient})`}
-        strokeWidth="5.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        {traces.map((d) => (
-          <path key={d} d={d} />
-        ))}
+      <g fill="none" stroke={paint} strokeMiterlimit="10">
+        <g strokeWidth="21.5">
+          {thickTraces.map((d) => (
+            <path key={d} d={d} />
+          ))}
+        </g>
+        <g strokeWidth="13">
+          {thinTraces.map((d) => (
+            <path key={d} d={d} />
+          ))}
+        </g>
+        <g strokeWidth="16">
+          {thickNodes.map(([x, y]) => (
+            <circle key={`${x}-${y}`} cx={x} cy={y} r="23.5" />
+          ))}
+        </g>
+        <g strokeWidth="12">
+          {thinNodes.map(([x, y]) => (
+            <circle key={`${x}-${y}`} cx={x} cy={y} r="20" />
+          ))}
+        </g>
       </g>
-      <g fill={`url(#${gradient})`}>
-        {nodes.map(([x, y, r]) => (
-          <circle key={`${x}-${y}`} cx={x} cy={y} r={r} />
-        ))}
-      </g>
+      <path
+        fill={paint}
+        d="M639.7 1290V1049L713 971.6 764.5 921h13V934L661.3 1056.7V1290Z"
+      />
     </svg>
   );
 }
