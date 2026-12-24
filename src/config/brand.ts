@@ -1,26 +1,24 @@
 export const brandConfig = {
-  // Nome da empresa
   name: "Kaique Systems",
-  
-  // URL da logo atual. 
-  // Para testar outras logos, coloque a imagem na pasta /public e altere este caminho.
-  // Você também pode usar URLs externas.
-  logoUrl: "/logo.png",
-  
-  // Cores principais (usadas no Tailwind via CSS variables, mas listadas aqui para referência se necessário)
-  // Para alterar, edite o arquivo src/app/globals.css
-  
+  legalName: "Kaique Gomes Machado Tecnologia da Informação LTDA",
+
   // Contatos
   contact: {
+    // TODO: trocar pelo e-mail real. Este é o endereço de demonstração do site
+    // anterior, e o formulário de contato depende dele.
     email: "demo@kaiquesystems.com",
-    address: "Rua Pais Leme 215 Conj 1713, Pinheiros, São Paulo - SP, CEP: 05424-150",
+    address: [
+      "Rua Pais Leme, 215, conj. 1713",
+      "Pinheiros, São Paulo - SP",
+      "CEP 05424-150",
+    ],
   },
-  
+
   // Links de navegação
   navLinks: [
     { name: "Serviços", href: "#servicos" },
-    { name: "Soluções", href: "#solucoes" },
+    { name: "Produtos", href: "#produtos" },
+    { name: "Como trabalhamos", href: "#como-trabalhamos" },
     { name: "Sobre", href: "#sobre" },
-    { name: "Contato", href: "#footer" },
-  ]
+  ],
 };

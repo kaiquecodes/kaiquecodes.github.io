@@ -1,62 +1,48 @@
-import React from 'react';
-import { Code2, Settings, Cpu, Layers } from 'lucide-react';
-import { cn } from '@/lib/utils';
-
-const services = [
-  {
-    icon: <Code2 className="text-primary w-8 h-8 mb-4" />,
-    title: "Desenvolvimento Sob Encomenda",
-    description: "Criação de plataformas customizadas, aplicações web e mobile focadas nos objetivos exclusivos do seu negócio."
-  },
-  {
-    icon: <Layers className="text-secondary w-8 h-8 mb-4" />,
-    title: "Produtos Proprietários (SaaS)",
-    description: "Sistemas plug and play de alta disponibilidade para nichos específicos, prontos para uso e escaláveis."
-  },
-  {
-    icon: <Settings className="text-primary w-8 h-8 mb-4" />,
-    title: "Consultoria em TI e Arquitetura",
-    description: "Revisão de infraestrutura, liderança técnica, modernização de sistemas legados e otimização de performance."
-  },
-  {
-    icon: <Cpu className="text-secondary w-8 h-8 mb-4" />,
-    title: "Web Design e Experiência",
-    description: "UI/UX focado em usabilidade, performance e alta conversão, entregando experiências memoráveis."
-  }
-];
+import Link from "next/link";
+import { ArrowRight, Check } from "lucide-react";
+import { services } from "@/config/content";
 
 export function Services() {
   return (
-    <section id="servicos" className="py-24 relative bg-background">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-        
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold mb-4">Engenharia de Software de Ponta a Ponta</h2>
-          <p className="text-foreground/70 max-w-2xl mx-auto text-lg">
-            Combinamos excelência técnica e visão estratégica para entregar tecnologia que gera valor real.
-          </p>
-        </div>
+    <section id="servicos" className="border-t border-line bg-surface py-16 lg:py-24">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Serviços</h2>
+        <p className="mt-3 max-w-2xl text-lg text-muted">
+          O que fazemos e o que está incluído em cada serviço.
+        </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {services.map((service, index) => (
-            <div 
-              key={index}
-              className={cn(
-                "glass p-8 rounded-2xl hover-glow transition-all duration-300",
-                "flex flex-col items-start text-left"
-              )}
+        <div className="mt-10">
+          {services.map((service) => (
+            <article
+              key={service.id}
+              id={service.id}
+              className="grid gap-x-10 gap-y-5 border-t border-line py-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]"
             >
-              <div className="p-3 bg-background/50 rounded-lg inline-block mb-2">
-                {service.icon}
+              <div className="flex gap-5">
+                <service.icon aria-hidden="true" className="mt-0.5 size-7 shrink-0 text-primary" />
+                <div>
+                  <h3 className="text-xl font-semibold">{service.title}</h3>
+                  <p className="mt-2 max-w-xl text-muted">{service.description}</p>
+                  <Link
+                    href={`/?assunto=${service.id}#contato`}
+                    className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline decoration-control underline-offset-4 hover:decoration-primary"
+                  >
+                    Falar sobre {service.title.charAt(0).toLowerCase() + service.title.slice(1)}
+                    <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+                  </Link>
+                </div>
               </div>
-              <h3 className="text-xl font-semibold mb-3 text-foreground">{service.title}</h3>
-              <p className="text-foreground/70 text-sm leading-relaxed">
-                {service.description}
-              </p>
-            </div>
+              <ul className="space-y-2 pl-12 lg:pl-0">
+                {service.includes.map((item) => (
+                  <li key={item} className="flex gap-3">
+                    <Check aria-hidden="true" className="mt-1 size-4 shrink-0 text-primary" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </article>
           ))}
         </div>
-
       </div>
     </section>
   );

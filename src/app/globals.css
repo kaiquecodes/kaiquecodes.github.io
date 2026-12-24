@@ -1,79 +1,122 @@
 @import "tailwindcss";
 
+/* =========================================================================
+   PALETA DA MARCA
+   Tons tirados da logo (índigo e azul), com brilho e saturação reduzidos.
+   O contraste de cada par de texto e fundo é de pelo menos 5,5:1.
+   O tema claro ou escuro acompanha a preferência do aparelho do visitante.
+   ========================================================================= */
 :root {
-  /* =========================================================================
-     PALETA DE CORES DA MARCA (Fácil de alterar)
-     ========================================================================= */
-  
-  /* Fundo principal e texto */
-  --background: #0b1120; /* Azul Marinho Escuro da Logo 3 */
-  --foreground: #f8fafc; /* Texto claro */
-  
-  /* Cores de Acento / Gradiente Neon */
-  --primary: #22d3ee; /* Ciano brilhante da Logo 3 */
-  --secondary: #3b82f6; /* Azul para gradientes */
+  color-scheme: light;
 
-  /* Superfícies (Cards, Menus) */
-  --surface: rgba(15, 23, 42, 0.7); /* Azul escuro translúcido */
-  --surface-border: rgba(30, 41, 59, 0.5); /* Borda em tom mais claro de azul */
+  --background: #f5f4f9; /* Fundo da página: claro, sem o brilho do branco puro */
+  --surface: #fdfcfe; /* Cartões e campos de formulário */
+  --field: #e6e4f4; /* Faixas de destaque */
+  --line: #cfcde2; /* Divisórias */
+  --control: #7f7f9c; /* Contorno de campos e botões */
+
+  --foreground: #26273f; /* Texto principal */
+  --muted: #4f516c; /* Texto de apoio */
+
+  --primary: #4a42b8; /* Botões, links e ícones */
+  --primary-hover: #3b349c;
+  --on-primary: #ffffff;
+
+  --deep: #20214a; /* Contato e rodapé */
+  --on-deep: #e9e8f5;
+  --on-deep-muted: #c3c2dc;
+  --deep-line: #4b4c80;
+
+  --circuit-start: #6a3cf7; /* Gradiente do símbolo, igual ao da logo */
+  --circuit-end: #328ff8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --background: #1b1c2e; /* Escuro, sem chegar ao preto */
+    --surface: #26283f;
+    --field: #30325a;
+    --line: #3d3f5c;
+    --control: #8586a6;
+
+    --foreground: #e3e3ee; /* Claro, sem chegar ao branco */
+    --muted: #b0b1c8;
+
+    --primary: #b3adf7;
+    --primary-hover: #c8c4fa;
+    --on-primary: #1b1c2e;
+
+    --deep: #25264a;
+    --deep-line: #565790;
+
+    --circuit-start: #8f6bfa;
+    --circuit-end: #57a5fa;
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-primary: var(--primary);
-  --color-secondary: var(--secondary);
   --color-surface: var(--surface);
-  --color-surface-border: var(--surface-border);
-  --font-sans: var(--font-primary);
+  --color-field: var(--field);
+  --color-line: var(--line);
+  --color-control: var(--control);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-deep: var(--deep);
+  --color-on-deep: var(--on-deep);
+  --color-on-deep-muted: var(--on-deep-muted);
+  --color-deep-line: var(--deep-line);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem; /* Altura do cabeçalho fixo */
 }
 
 body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), sans-serif;
-  overflow-x: hidden;
+  line-height: 1.6;
 }
 
-/* Utilitário para o efeito Glassmorphism */
-.glass {
-  background-color: var(--surface);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--surface-border);
+h1,
+h2,
+h3 {
+  font-family: var(--font-display), sans-serif;
+  text-wrap: balance;
 }
 
-/* Efeito de brilho sutil na borda no hover */
-.hover-glow:hover {
-  border-color: var(--primary);
-  box-shadow: 0 0 15px rgba(34, 211, 238, 0.3);
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
-/* Texto com gradiente */
-.text-gradient {
-  background: linear-gradient(to right, var(--primary), var(--secondary));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  color: transparent;
+.on-deep :focus-visible {
+  outline-color: var(--on-deep);
 }
 
-/* Animações Personalizadas para o Background */
-@keyframes blob {
-  0% { transform: translate(0px, 0px) scale(1); }
-  33% { transform: translate(30px, -50px) scale(1.1); }
-  66% { transform: translate(-20px, 20px) scale(0.9); }
-  100% { transform: translate(0px, 0px) scale(1); }
+::selection {
+  background: var(--primary);
+  color: var(--on-primary);
 }
 
-.animate-blob {
-  animation: blob 7s infinite;
-}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
-.animation-delay-2000 {
-  animation-delay: 2s;
-}
-
-.animation-delay-4000 {
-  animation-delay: 4s;
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
 }
