@@ -8,6 +8,11 @@ export const brandConfig = {
     // anterior, e o formulário de contato depende dele.
     email: "demo@kaiquesystems.com",
     location: "Recife, Pernambuco",
+    address: [
+      "Rua Capitão Zuzinha, 231",
+      "Boa Viagem, Recife - PE",
+      "CEP 51030-420",
+    ],
   },
 
   // Links de navegação

@@ -20,8 +20,14 @@ export function About() {
               <dd className="font-medium">{brandConfig.legalName}</dd>
             </div>
             <div>
-              <dt className="text-sm text-muted">Localização</dt>
-              <dd className="font-medium">{brandConfig.contact.location}</dd>
+              <dt className="text-sm text-muted">Endereço</dt>
+              <dd className="font-medium">
+                {brandConfig.contact.address.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </dd>
             </div>
           </dl>
         </div>
