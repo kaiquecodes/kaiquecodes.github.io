@@ -1,4 +1,4 @@
-import { Code2, Layers, PanelsTopLeft, Wrench, type LucideIcon } from "lucide-react";
+import { Code2, PanelsTopLeft, Wrench, type LucideIcon } from "lucide-react";
 
 export interface Service {
   id: string;
@@ -19,15 +19,6 @@ export const services: Service[] = [
       "Criamos o sistema a partir do jeito que a sua empresa trabalha, em vez de adaptar a empresa a um programa pronto.",
     includes: ["Plataformas personalizadas", "Aplicações web", "Aplicativos para celular"],
     icon: Code2,
-  },
-  {
-    id: "produtos-prontos",
-    need: "Um produto pronto",
-    title: "Produtos próprios (SaaS)",
-    description:
-      "Sistemas nossos, feitos para setores específicos. Você assina e usa, sem esperar um desenvolvimento do zero.",
-    includes: ["Prontos para uso", "Feitos para cada setor", "Acompanham o seu crescimento"],
-    icon: Layers,
   },
   {
     id: "consultoria",

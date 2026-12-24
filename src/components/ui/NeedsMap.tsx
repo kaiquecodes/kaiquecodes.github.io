@@ -5,8 +5,7 @@ import { LogoMark } from "@/components/ui/LogoMark";
 // Coordenadas no viewBox 520 x 400; cada trilha termina na altura do seu link.
 const branches = [
   { d: "M270.4 60.6 281 50h24", y: 50 },
-  { d: "M270.4 76.4 285 91v40l19 19h1", y: 150 },
-  { d: "M270.4 323.6 285 309v-40l19-19h1", y: 250 },
+  { d: "M270.4 76.4 285 91v94l15 15h5M270.4 323.6 285 309v-94l15-15", y: 200 },
   { d: "M270.4 339.4 281 350h24", y: 350 },
 ];
 
