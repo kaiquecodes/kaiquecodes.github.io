@@ -1,4 +1,4 @@
-import { Code2, Layers, PanelsTopLeft, Wrench, type LucideIcon } from "lucide-react";
+import { Code2, PanelsTopLeft, Wrench, type LucideIcon } from "lucide-react";
 
 export interface Service {
   id: string;
@@ -32,22 +32,6 @@ export const services: Service[] = [
     ],
     callToAction: "Quero um sistema sob medida",
     icon: Code2,
-  },
-  {
-    id: "produtos-prontos",
-    need: "Um sistema já pronto",
-    title: "Produtos próprios (SaaS)",
-    benefit: "Comece mais rápido, sem esperar um projeto do zero.",
-    description:
-      "Desenvolvemos sistemas próprios para setores específicos, oferecidos por assinatura. Conte qual é o seu ramo: se um deles atender, você começa por ele. Se não, mostramos o caminho sob medida.",
-    audience: "Para quem tem uma necessidade comum no setor e quer resolver logo.",
-    includes: [
-      "Funções pensadas para a rotina do setor",
-      "Assinatura no lugar de um projeto completo",
-      "Estrutura que acompanha o seu crescimento",
-    ],
-    callToAction: "Perguntar sobre o meu setor",
-    icon: Layers,
   },
   {
     id: "consultoria",
