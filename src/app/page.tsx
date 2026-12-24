@@ -1,7 +1,7 @@
 import { Header } from "@/components/sections/Header";
 import { Hero } from "@/components/sections/Hero";
 import { Services } from "@/components/sections/Services";
-import { Products } from "@/components/sections/Products";
+// import { Products } from "@/components/sections/Products";
 import { Process } from "@/components/sections/Process";
 import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
@@ -20,7 +20,14 @@ export default function Home() {
       <main id="conteudo">
         <Hero />
         <Services />
-        <Products />
+        {/*
+          Produtos: fora do site temporariamente. Para reativar:
+          1. Descomente <Products /> aqui, o import acima e o link em config/brand.ts.
+          2. Volte os fundos: Process sem bg-field (seção e círculos com bg-background)
+             e About com "border-t border-line bg-surface".
+          3. Se quiser, volte a citar os produtos no texto e no botão do Hero.
+        */}
+        {/* <Products /> */}
         <Process />
         <About />
         <Contact />

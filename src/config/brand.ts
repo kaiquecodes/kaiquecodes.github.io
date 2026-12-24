@@ -17,7 +17,8 @@ export const brandConfig = {
   // Links de navegação
   navLinks: [
     { name: "Serviços", href: "#servicos" },
-    { name: "Produtos", href: "#produtos" },
+    // Fora do site temporariamente, junto com o bloco em app/page.tsx
+    // { name: "Produtos", href: "#produtos" },
     { name: "Como trabalhamos", href: "#como-trabalhamos" },
     { name: "Sobre", href: "#sobre" },
   ],
