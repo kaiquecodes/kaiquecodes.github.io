@@ -2,7 +2,7 @@ import { Code2, PanelsTopLeft, Wrench, type LucideIcon } from "lucide-react";
 
 export interface Service {
   id: string;
-  /** O que o cliente quer resolver, com as palavras dele. Precisa fazer sentido sozinho. */
+  /** O resultado que o cliente busca, com as palavras dele. */
   need: string;
   /** O que entregamos para isso. Aparece no mapa do topo, em telas médias e grandes. */
   needDetail: string;
@@ -15,7 +15,7 @@ export interface Service {
 export const services: Service[] = [
   {
     id: "sob-encomenda",
-    need: "Trocar planilhas por um sistema",
+    need: "Automatizar minha empresa",
     needDetail: "Sistemas e aplicativos sob medida",
     title: "Desenvolvimento sob encomenda",
     description:
@@ -25,8 +25,8 @@ export const services: Service[] = [
   },
   {
     id: "consultoria",
-    need: "Resolver um sistema lento ou antigo",
-    needDetail: "Diagnóstico, correção e modernização",
+    need: "Modernizar meus sistemas",
+    needDetail: "Consultoria em TI e arquitetura",
     title: "Consultoria em TI e arquitetura",
     description:
       "Analisamos o que você já usa e ajudamos a corrigir, modernizar ou deixar mais rápido.",
@@ -40,8 +40,8 @@ export const services: Service[] = [
   },
   {
     id: "web-design",
-    need: "Vender mais pelo meu site",
-    needDetail: "Site rápido, feito para gerar contatos",
+    need: "Atrair mais clientes",
+    needDetail: "Sites rápidos e fáceis de usar",
     title: "Web design e experiência",
     description:
       "Desenhamos sites e telas em que as pessoas encontram o que procuram e conseguem concluir o que vieram fazer.",

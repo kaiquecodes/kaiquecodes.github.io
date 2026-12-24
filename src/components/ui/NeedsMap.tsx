@@ -39,7 +39,7 @@ export function NeedsMap() {
             >
               <a
                 href={`#${service.id}`}
-                className="flex min-h-11 items-center text-balance text-sm font-semibold leading-snug text-primary underline decoration-control underline-offset-4 hover:decoration-2 hover:decoration-primary min-[22.5rem]:text-[0.9375rem] sm:text-lg"
+                className="flex min-h-11 items-center text-balance text-sm font-semibold leading-snug text-primary underline decoration-control underline-offset-4 hover:decoration-2 hover:decoration-primary min-[24rem]:text-[0.9375rem] sm:max-w-36 sm:text-lg"
               >
                 {service.need}
               </a>
