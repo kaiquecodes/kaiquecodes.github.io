@@ -1,95 +1,82 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
-import { Menu, X } from 'lucide-react';
-import { brandConfig } from '@/config/brand';
-import { Button } from '@/components/ui/Button';
-import { cn } from '@/lib/utils';
+import { useEffect, useRef, useState } from "react";
+import { Menu, X } from "lucide-react";
+import { brandConfig } from "@/config/brand";
+import { Brand } from "@/components/ui/Brand";
+import { ButtonLink } from "@/components/ui/Button";
 
 export function Header() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+    if (!menuOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setMenuOpen(false);
+      toggleRef.current?.focus();
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [menuOpen]);
 
   return (
-    <header 
-      className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 px-6 md:px-12",
-        isScrolled ? "bg-[var(--surface)] backdrop-blur-md border-b border-[var(--surface-border)]" : "bg-transparent border-b border-transparent"
-      )}
-    >
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 z-50">
-          <div className="relative w-32 h-10 md:w-40 md:h-12">
-            <Image 
-              src={brandConfig.logoUrl} 
-              alt={`${brandConfig.name} Logo`}
-              fill
-              className="object-contain object-left"
-              priority
-            />
-          </div>
-        </Link>
+    <header className="sticky top-0 z-50 border-b border-line bg-background">
+      <div className="mx-auto flex min-h-[4.5rem] max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
+        <a href="#conteudo" aria-label={`${brandConfig.name}, início`}>
+          <Brand />
+        </a>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav aria-label="Principal" className="hidden items-center gap-7 lg:flex">
           {brandConfig.navLinks.map((link) => (
-            <Link 
-              key={link.name} 
+            <a
+              key={link.href}
               href={link.href}
-              className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors"
+              className="flex min-h-11 items-center font-medium text-muted hover:text-primary"
             >
               {link.name}
-            </Link>
+            </a>
           ))}
+          <ButtonLink href="#contato" className="min-h-11 px-5 py-2">
+            Fale conosco
+          </ButtonLink>
         </nav>
 
-        {/* CTA Button */}
-        <div className="hidden md:block">
-          <Button>Fale com um Especialista</Button>
-        </div>
-
-        {/* Mobile Menu Toggle */}
-        <button 
-          className="md:hidden z-50 text-foreground p-2"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          aria-label={mobileMenuOpen ? "Fechar menu" : "Abrir menu"}
+        <button
+          ref={toggleRef}
+          type="button"
+          className="-mr-2 flex size-11 items-center justify-center lg:hidden"
+          onClick={() => setMenuOpen((open) => !open)}
+          aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
+          aria-expanded={menuOpen}
+          aria-controls="menu-celular"
         >
-          {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         </button>
-
-        {/* Mobile Navigation Overlay */}
-        <div 
-          className={cn(
-            "fixed inset-0 bg-background/95 backdrop-blur-md z-40 flex flex-col items-center justify-center gap-8 transition-transform duration-300 md:hidden",
-            mobileMenuOpen ? "translate-x-0" : "translate-x-full"
-          )}
-        >
-          {brandConfig.navLinks.map((link) => (
-            <Link 
-              key={link.name} 
-              href={link.href}
-              className="text-2xl font-semibold text-foreground hover:text-primary transition-colors"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              {link.name}
-            </Link>
-          ))}
-          <Button className="mt-4" onClick={() => setMobileMenuOpen(false)}>
-            Fale com um Especialista
-          </Button>
-        </div>
       </div>
+
+      <nav
+        id="menu-celular"
+        aria-label="Principal"
+        hidden={!menuOpen}
+        className="absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-y border-line bg-background px-5 pb-6 pt-2 shadow-lg sm:px-8 lg:hidden"
+      >
+        {brandConfig.navLinks.map((link) => (
+          <a
+            key={link.href}
+            href={link.href}
+            className="flex min-h-14 items-center border-b border-line text-lg font-medium"
+            onClick={() => setMenuOpen(false)}
+          >
+            {link.name}
+          </a>
+        ))}
+        <ButtonLink href="#contato" className="mt-5 w-full" onClick={() => setMenuOpen(false)}>
+          Fale conosco
+        </ButtonLink>
+      </nav>
     </header>
   );
 }
