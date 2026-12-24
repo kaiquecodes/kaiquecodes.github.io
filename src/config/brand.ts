@@ -7,11 +7,7 @@ export const brandConfig = {
     // TODO: trocar pelo e-mail real. Este é o endereço de demonstração do site
     // anterior, e o formulário de contato depende dele.
     email: "demo@kaiquesystems.com",
-    address: [
-      "Rua Pais Leme, 215, conj. 1713",
-      "Pinheiros, São Paulo - SP",
-      "CEP 05424-150",
-    ],
+    location: "Recife, Pernambuco",
   },
 
   // Links de navegação

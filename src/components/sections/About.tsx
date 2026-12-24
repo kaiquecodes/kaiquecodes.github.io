@@ -10,9 +10,9 @@ export function About() {
             Sobre a {brandConfig.name}
           </h2>
           <p className="mt-5 text-lg text-muted">
-            Somos uma fábrica de software e consultoria em TI de São Paulo. Trabalhamos como
-            parceiros de tecnologia: cuidamos do desenho das telas, da engenharia do sistema e da
-            implantação na nuvem.
+            Somos uma fábrica de software e consultoria em TI de {brandConfig.contact.location}.
+            Trabalhamos como parceiros de tecnologia: cuidamos do desenho das telas, da engenharia do
+            sistema e da implantação na nuvem.
           </p>
           <dl className="mt-8 space-y-4 border-t border-line pt-6">
             <div>
@@ -20,14 +20,8 @@ export function About() {
               <dd className="font-medium">{brandConfig.legalName}</dd>
             </div>
             <div>
-              <dt className="text-sm text-muted">Endereço</dt>
-              <dd className="font-medium">
-                {brandConfig.contact.address.map((line) => (
-                  <span key={line} className="block">
-                    {line}
-                  </span>
-                ))}
-              </dd>
+              <dt className="text-sm text-muted">Localização</dt>
+              <dd className="font-medium">{brandConfig.contact.location}</dd>
             </div>
           </dl>
         </div>
