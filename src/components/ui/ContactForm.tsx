@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { brandConfig } from "@/config/brand";
 import { services } from "@/config/content";
 import { Button } from "@/components/ui/Button";
@@ -7,28 +8,46 @@ import { Button } from "@/components/ui/Button";
 const fieldStyles =
   "mt-1.5 block w-full rounded-lg border border-control bg-surface px-4 py-3 text-base text-foreground";
 
+const { email, web3formsKey } = brandConfig.contact;
+
+type Status = "idle" | "sending" | "sent" | "error";
+
 export function ContactForm() {
-  // O site é estático, sem servidor: a mensagem segue pelo e-mail do visitante.
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const [status, setStatus] = useState<Status>("idle");
+
+  // O site é estático, sem servidor: o Web3Forms recebe a mensagem e envia para o e-mail da chave.
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const field = (name: string) => String(data.get(name) ?? "").trim();
+    if (status === "sending") return;
+
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    if (!data.get("telefone")) data.delete("telefone");
 
     // Os links dos serviços trazem ?assunto=..., que vai para o assunto do e-mail.
-    const subject = new URLSearchParams(window.location.search).get("assunto");
-    const service = services.find(({ id }) => id === subject);
-    const title = service ? `Contato pelo site: ${service.title}` : "Contato pelo site";
+    const serviceId = new URLSearchParams(window.location.search).get("assunto");
+    const service = services.find(({ id }) => id === serviceId);
 
-    const phone = field("telefone");
-    const body = [
-      field("mensagem"),
-      "",
-      `Nome: ${field("nome")}`,
-      `E-mail: ${field("email")}`,
-      ...(phone ? [`Telefone: ${phone}`] : []),
-    ].join("\r\n");
-
-    window.location.href = `mailto:${brandConfig.contact.email}?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+    setStatus("sending");
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          ...Object.fromEntries(data),
+          access_key: web3formsKey,
+          from_name: `Site ${brandConfig.name}`,
+          subject: service ? `Contato pelo site: ${service.title}` : "Contato pelo site",
+        }),
+        signal: AbortSignal.timeout(20_000),
+      });
+      const result = await response.json();
+      if (!result.success) throw new Error(result.message);
+      form.reset();
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
@@ -70,12 +89,33 @@ export function ContactForm() {
         </label>
         <textarea id="mensagem" name="mensagem" rows={5} required className={fieldStyles} />
       </div>
+      {/* Armadilha para robôs: fica invisível, e o Web3Forms descarta o envio se vier marcada. */}
+      <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} aria-hidden="true" />
       <div>
-        <Button type="submit" variant="onDeep" className="w-full sm:w-auto">
-          Abrir no meu e-mail
+        <Button
+          type="submit"
+          variant="onDeep"
+          aria-disabled={status === "sending"}
+          className="w-full aria-disabled:cursor-wait aria-disabled:opacity-70 sm:w-auto"
+        >
+          {status === "sending" ? "Enviando..." : "Enviar mensagem"}
         </Button>
-        <p className="mt-3 text-on-deep-muted">
-          Seu programa de e-mail abre com a mensagem pronta. Depois, é só enviar.
+        <div role="status" className="font-medium">
+          {status === "sent" && (
+            <p className="mt-3">Mensagem enviada. Vamos responder pelo e-mail que você informou.</p>
+          )}
+          {status === "error" && (
+            <p className="mt-3">
+              Não foi possível enviar. Tente de novo ou escreva para{" "}
+              <a href={`mailto:${email}`} className="underline underline-offset-4">
+                {email}
+              </a>
+              .
+            </p>
+          )}
+        </div>
+        <p className="mt-3 text-sm text-on-deep-muted">
+          Usamos seus dados só para responder ao seu contato. O envio é feito pelo serviço Web3Forms.
         </p>
       </div>
     </form>
