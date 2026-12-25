@@ -1,6 +1,5 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
 import { brandConfig } from "@/config/brand";
 import { services } from "@/config/content";
 import { Button } from "@/components/ui/Button";
@@ -8,22 +7,27 @@ import { Button } from "@/components/ui/Button";
 const fieldStyles =
   "mt-1.5 block w-full rounded-lg border border-control bg-surface px-4 py-3 text-base text-foreground";
 
-/** Preenche o assunto quando a pessoa chega por um link de serviço (?assunto=...). */
-export function ContactFormFromUrl() {
-  const subject = useSearchParams().get("assunto") ?? "";
-  return <ContactForm subject={subject} />;
-}
-
-export function ContactForm({ subject = "" }: { subject?: string }) {
-  const initialSubject = services.some((service) => service.id === subject) ? subject : "";
-
+export function ContactForm() {
   // O site é estático, sem servidor: a mensagem segue pelo e-mail do visitante.
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
-    const service = services.find(({ id }) => id === data.get("assunto"));
-    const title = `Contato pelo site: ${service?.title ?? "outro assunto"}`;
-    const body = `${data.get("mensagem")}\n\n${data.get("nome")}`;
+    const field = (name: string) => String(data.get(name) ?? "").trim();
+
+    // Os links dos serviços trazem ?assunto=..., que vai para o assunto do e-mail.
+    const subject = new URLSearchParams(window.location.search).get("assunto");
+    const service = services.find(({ id }) => id === subject);
+    const title = service ? `Contato pelo site: ${service.title}` : "Contato pelo site";
+
+    const phone = field("telefone");
+    const body = [
+      field("mensagem"),
+      "",
+      `Nome: ${field("nome")}`,
+      `E-mail: ${field("email")}`,
+      ...(phone ? [`Telefone: ${phone}`] : []),
+    ].join("\r\n");
+
     window.location.href = `mailto:${brandConfig.contact.email}?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
   };
 
@@ -36,23 +40,29 @@ export function ContactForm({ subject = "" }: { subject?: string }) {
         <input id="nome" name="nome" autoComplete="name" required className={fieldStyles} />
       </div>
       <div>
-        <label htmlFor="assunto" className="font-medium">
-          Do que você precisa?
+        <label htmlFor="email" className="font-medium">
+          Seu e-mail
         </label>
-        <select
-          key={initialSubject}
-          id="assunto"
-          name="assunto"
-          defaultValue={initialSubject}
+        <input
+          id="email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          required
           className={fieldStyles}
-        >
-          <option value="">Ainda não sei ou é outro assunto</option>
-          {services.map((service) => (
-            <option key={service.id} value={service.id}>
-              {service.need}
-            </option>
-          ))}
-        </select>
+        />
+      </div>
+      <div>
+        <label htmlFor="telefone" className="font-medium">
+          Seu telefone <span className="font-normal text-on-deep-muted">(opcional)</span>
+        </label>
+        <input
+          id="telefone"
+          name="telefone"
+          type="tel"
+          autoComplete="tel"
+          className={fieldStyles}
+        />
       </div>
       <div>
         <label htmlFor="mensagem" className="font-medium">
