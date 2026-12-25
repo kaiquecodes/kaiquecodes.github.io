@@ -1,5 +1,4 @@
-import { Suspense } from "react";
-import { ContactForm, ContactFormFromUrl } from "@/components/ui/ContactForm";
+import { ContactForm } from "@/components/ui/ContactForm";
 import { CopyEmail } from "@/components/ui/CopyEmail";
 
 export function Contact() {
@@ -17,9 +16,7 @@ export function Contact() {
           <p className="mt-8 text-on-deep-muted">Se preferir, escreva direto para</p>
           <CopyEmail />
         </div>
-        <Suspense fallback={<ContactForm />}>
-          <ContactFormFromUrl />
-        </Suspense>
+        <ContactForm />
       </div>
     </section>
   );
