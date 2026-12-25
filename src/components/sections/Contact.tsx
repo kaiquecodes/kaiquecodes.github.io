@@ -10,8 +10,8 @@ export function Contact() {
             Conte o que você precisa
           </h2>
           <p className="mt-5 max-w-lg text-lg text-on-deep-muted">
-            Não precisa ter tudo definido. Diga qual é o problema e o que você gostaria que
-            acontecesse.
+            Não é necessário ter o projeto totalmente definido. Descreva o problema a ser resolvido
+            e o resultado que deseja alcançar.
           </p>
           <p className="mt-8 text-on-deep-muted">Se preferir, escreva direto para</p>
           <CopyEmail />
