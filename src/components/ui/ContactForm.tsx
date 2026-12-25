@@ -15,7 +15,7 @@ type Status = "idle" | "sending" | "sent" | "error";
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
 
-  // O site é estático, sem servidor: o Web3Forms recebe a mensagem e envia para o e-mail da empresa.
+  // O site é estático, sem servidor: o Web3Forms recebe a mensagem e envia para o e-mail da chave.
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (status === "sending") return;

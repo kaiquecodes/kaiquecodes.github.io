@@ -4,9 +4,10 @@ export const brandConfig = {
   // Contatos
   contact: {
     email: "contato@kaiquesystems.com.br",
-    // Chave do Web3Forms, que entrega as mensagens do formulário na caixa acima.
-    // É pública por natureza: só permite enviar mensagens para essa caixa.
-    // TODO: colar a chave gerada em https://web3forms.com com o e-mail acima.
+    // Chave do Web3Forms. As mensagens do formulário vão para o e-mail usado ao gerar
+    // a chave, que pode ser diferente do e-mail acima. Para mudar o destino, troque a chave.
+    // É pública por natureza: só permite enviar mensagens para esse destino.
+    // TODO: colar a chave gerada em https://web3forms.com com o e-mail de destino.
     web3formsKey: "",
     location: "Recife, Pernambuco",
     address: [
