@@ -21,7 +21,7 @@ export function CopyEmail() {
     <div className="mt-1 flex flex-wrap items-center gap-x-5 gap-y-1">
       <a
         href={`mailto:${email}`}
-        className="flex min-h-11 items-center text-lg font-semibold underline underline-offset-4 [overflow-wrap:anywhere]"
+        className="flex min-h-11 items-center font-semibold underline underline-offset-4 [overflow-wrap:anywhere] min-[22.5rem]:text-lg"
       >
         {email}
       </a>
