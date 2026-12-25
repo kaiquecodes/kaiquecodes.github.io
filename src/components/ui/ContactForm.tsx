@@ -115,7 +115,7 @@ export function ContactForm() {
           )}
         </div>
         <p className="mt-3 text-sm text-on-deep-muted">
-          Usamos seus dados só para responder ao seu contato. O envio é feito pelo serviço Web3Forms.
+          Usamos seus dados só para responder ao seu contato.
         </p>
       </div>
     </form>
