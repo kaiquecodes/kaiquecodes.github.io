@@ -13,10 +13,14 @@ export function Contact() {
             Não é necessário ter o projeto totalmente definido. Descreva o problema a ser resolvido
             e o resultado que deseja alcançar.
           </p>
-          <p className="mt-8 text-on-deep-muted">Se preferir, escreva direto para</p>
-          <CopyEmail />
         </div>
-        <ContactForm />
+        <div>
+          <ContactForm />
+          <div className="mt-8 border-t border-deep-line pt-6">
+            <p className="text-on-deep-muted">Se preferir, escreva direto para</p>
+            <CopyEmail />
+          </div>
+        </div>
       </div>
     </section>
   );
